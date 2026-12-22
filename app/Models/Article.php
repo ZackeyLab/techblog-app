@@ -13,8 +13,8 @@ class Article extends Model
 
     protected $fillable = [
         'user_id',
-        'category_id',
         'image_id',
+        'category_id',
         'title',
         'content',
     ];
@@ -29,6 +29,11 @@ class Article extends Model
         return $this->belongsTo(User::class);
     }
 
+    public function image(): BelongsTo
+    {
+        return $this->belongsTo(Image::class);
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
@@ -39,8 +44,5 @@ class Article extends Model
         return $this->belongsToMany(Tag::class);
     }
 
-    public function images(): BelongsToMany
-    {
-        return $this->belongsToMany(Image::class);
-    }
+
 }
