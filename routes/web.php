@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
-use App\Http\Controllers\ImageController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
 
 // 公開ルート（誰でもアクセス可能）
@@ -44,9 +44,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/tags/{tag}', [TagController::class, 'update'])->name('tags.update');
     Route::delete('/tags/{tag}', [TagController::class, 'destroy'])->name('tags.destroy');
     // 画像
-    Route::get('/images', [ImageController::class, 'index'])->name('images.index');
-    Route::get('/images/{image}', [ImageController::class, 'show'])->name('images.show');
-    Route::post('/images', [ImageController::class, 'store'])->name('images.store');
-    Route::put('/images/{image}', [ImageController::class, 'update'])->name('images.update');
-    Route::delete('/images/{image}', [ImageController::class, 'destroy'])->name('images.destroy');
+    Route::get('/media', [MediaController::class, 'index'])->name('media.index');
+    Route::get('/media/{media}', [MediaController::class, 'show'])->name('media.show');
+    Route::post('/media', [MediaController::class, 'store'])->name('media.store');
+    Route::put('/media/{media}', [MediaController::class, 'update'])->name('media.update');
+    Route::delete('/media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
 });

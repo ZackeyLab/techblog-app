@@ -13,7 +13,7 @@ return new class extends Migration
             // 作成者ID
             $table->foreignUlid('user_id')->constrained('users')->restrictOnDelete();
             $table->foreignUlid('category_id')->nullable()->constrained('categories')->nullOnDelete();
-            $table->foreignUlid('image_id')->nullable()->constrained('images')->nullOnDelete();
+            $table->foreignUlid('media_id')->nullable()->constrained('media')->nullOnDelete();
             // 記事のタイトルと本文
             $table->string('title');
             $table->longText('content');
