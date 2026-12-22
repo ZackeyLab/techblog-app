@@ -14,7 +14,7 @@
         </a>
 
         {{-- ユーザー情報 --}}
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
             @auth
                 <div class="flex items-center gap-1">
                     <x-lucide-circle-user-round class="size-4" />
@@ -23,7 +23,8 @@
 
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <x-ui.button variant="secondary" type="submit" aria-label="ログアウト">
+
+                    <x-ui.button class="!p-0.5"  variant="surface" type="submit" aria-label="ログアウト">
                         <x-lucide-log-out class="size-6" />
                     </x-ui.button>
                 </form>
