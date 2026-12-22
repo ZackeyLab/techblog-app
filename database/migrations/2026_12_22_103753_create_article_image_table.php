@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('images', function (Blueprint $table) {
-            $table->id();
+        Schema::create('article_image', function (Blueprint $table) {
+            $table->foreignUlid('article_id')->constrained()->cascadeOnDelete();
+            $table->foreignUlid('image_id')->constrained()->restrictOnDelete();
             $table->timestamps();
+            $table->primary(['article_id', 'image_id']);
         });
     }
 
@@ -22,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('images');
+        Schema::dropIfExists('article_image');
     }
 };

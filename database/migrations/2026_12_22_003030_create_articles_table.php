@@ -6,20 +6,26 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('articles', function (Blueprint $table) {
-            $table->id();
+            $table->ulid('id')->primary();
+            // 作成者ID
+            $table->foreignUlid('user_id')->constrained('users')->restrictOnDelete();
+            $table->foreignUlid('category_id')->nullable()->constrained('categories')->nullOnDelete();
+            $table->foreignUlid('image_id')->nullable()->constrained('images')->nullOnDelete();
+            // 記事のタイトルと本文
+            $table->string('title');
+            $table->longText('content');
+            // 公開状態公開日時
+            $table->boolean('is_published')->default(false);
+            $table->timestamp('published_at')->nullable();
             $table->timestamps();
+            // インデックスの作成
+            $table->index(['is_published', 'published_at']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('articles');
