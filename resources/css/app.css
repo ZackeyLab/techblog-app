@@ -9,12 +9,18 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
-/* Color Scheme */
+/* レスポンシブ */
+@theme {
+    --breakpoint-mobile: 40rem; /* 40rem 640px */
+    --breakpoint-wide: 60rem;   /* 60rem 960px */
+    --container-wide: 50rem;    /* 50rem 800px */
+}
+
+
+/* 色 */
 :root { color-scheme: light dark; }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
-
-
 @theme {
     --color-surface: light-dark(var(--color-white), var(--color-slate-950));
     --color-border: light-dark(var(--color-slate-300), var(--color-slate-700));
