@@ -11,16 +11,12 @@
     ];
 @endphp
 
-
-
 <x-layouts.app title="カテゴリ一覧">
 
 <!-- トップ -->
 <x-slot:top>
     <x-ui.title title="カテゴリ一覧" icon="folder" size="lg" />
 </x-slot>
-
-
 
 <!-- サイドバー -->
 <x-slot:side>
@@ -39,15 +35,14 @@
         <x-ui.title title="フィルタ" size="sm" />
         <form action="{{ route('categories.index') }}" method="GET" class="flex flex-col gap-4">
 
-            <x-form.input name="search" label="名前を検索" class="col-span-full" />
-            <x-form.button variant="primary">検索</x-form.button>
-
+            <x-form.search name="search" label="名前を検索" />
 
             <x-form.select
                 name="usage"
                 label="使用状況"
                 :options="$usageOptions"
-                instant="true"
+                :value="request('usage', '')"
+                :instant="true"
             />
             <x-ui.button type="link" href="{{ route('categories.index') }}" variant="secondary">
                 リセット
@@ -67,8 +62,6 @@
     </x-ui.frame>
 
 </x-slot>
-
-
 
 <!-- メイン-->
 <x-ui.frame variant="secondary" type="fill">

@@ -74,6 +74,7 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
+
         $category->delete();
 
         return redirect()->route('categories.index')

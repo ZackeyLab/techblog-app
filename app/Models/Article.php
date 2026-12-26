@@ -13,10 +13,12 @@ class Article extends Model
 
     protected $fillable = [
         'user_id',
-        'media_id',
         'category_id',
+        'media_id',
         'title',
         'content',
+        'is_published',
+        'published_at',
     ];
 
     protected $casts = [
