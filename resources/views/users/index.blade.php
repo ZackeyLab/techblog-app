@@ -15,9 +15,13 @@
 
     <!-- 登録操作 -->
     @can('store', App\Models\User::class)
-        <x-ui.frame>
+        <x-ui.frame mobile>
             <x-ui.title title="ユーザーの作成" size="md" icon="plus" />
-            <form action="{{ route('users.store') }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('users.store') }}"
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('登録してもよろしいですか？')"
+            >
                 @csrf
                 <x-form.input name="name" label="名前" />
                 <x-form.input name="email" label="メールアドレス" />
@@ -33,7 +37,7 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame variant="secondary" type="fill">
+<x-ui.frame mobile variant="secondary" type="fill">
 
     <x-ui.title title="ページネーション" size="md">
         全 {{ $users->total() }} 件
@@ -43,7 +47,7 @@
 
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">
     @forelse ($users as $user)
-        <x-ui.frame>
+        <x-ui.frame mobile>
             <x-ui.title title="{{ $user->name }}" size="md" >
                 <a href="{{ route('users.show', $user) }}">
                     <x-lucide-chevron-right class="size-6" />

@@ -26,21 +26,13 @@
     <!-- 更新操作 -->
     <x-ui.frame mobile>
         <x-ui.title title="技術記事情報" size="md" icon="info" />
-        {{-- 基本情報 --}}
-        <div class="grid grid-cols-1 @wide:grid-cols-3 gap-2">
-            <x-ui.content title="作成者">
-                {{ $article->user->name }}
-            </x-ui.content>
-            <x-ui.content title="作成日時">
-                {{ $article->created_at->format('Y/m/d H:i') }}
-            </x-ui.content>
-            <x-ui.content title="更新日時">
-                {{ $article->updated_at->format('Y/m/d H:i') }}
-            </x-ui.content>
-        </div>
-        <x-ui.divider />
+
         @can('update', $article)
-            <form action="{{ route('articles.update', $article) }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('articles.update', $article) }}"
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('更新してもよろしいですか？')"
+            >
                 @csrf
                 @method('PUT')
                 <x-form.input
@@ -73,6 +65,22 @@
                 {{ $article->tags->pluck('name')->join('、') ?: '未選択' }}
             </x-ui.content>
         @endcan
+
+        <x-ui.divider />
+
+        {{-- 基本情報 --}}
+        <div class="grid grid-cols-1 @wide:grid-cols-3 gap-2">
+            <x-ui.content title="作成者">
+                {{ $article->user->name }}
+            </x-ui.content>
+            <x-ui.content title="作成日時">
+                {{ $article->created_at->format('Y/m/d H:i') }}
+            </x-ui.content>
+            <x-ui.content title="更新日時">
+                {{ $article->updated_at->format('Y/m/d H:i') }}
+            </x-ui.content>
+        </div>
+
     </x-ui.frame>
     
     <!-- 公開操作 -->
@@ -95,7 +103,11 @@
         </div>
         {{-- 公開予約・予約変更 --}}
         @can('schedule', $article)
-            <form action="{{ route('articles.schedule', $article) }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('articles.schedule', $article) }}" 
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('公開予定日時を設定してもよろしいですか？')"
+            >
                 @csrf
                 @method('PATCH')
                 <x-form.input
@@ -114,7 +126,11 @@
         @endcan
         {{-- 即時公開 --}}
         @can('publish', $article)
-            <form action="{{ route('articles.publish', $article) }}" method="POST" class="flex flex-col">
+            <form action="{{ route('articles.publish', $article) }}" 
+                method="POST"
+                class="flex flex-col"
+                onsubmit="return confirm('今すぐ公開してもよろしいですか？')"
+            >
                 @csrf
                 @method('PATCH')
                 <x-form.button variant="safe">今すぐ公開する</x-form.button>
@@ -122,7 +138,11 @@
         @endcan
         {{-- 予約取消 --}}
         @can('cancelSchedule', $article)
-            <form action="{{ route('articles.cancel-schedule', $article) }}" method="POST" class="flex flex-col">
+            <form action="{{ route('articles.cancel-schedule', $article) }}" 
+                method="POST"
+                class="flex flex-col"
+                onsubmit="return confirm('予約を取り消してもよろしいですか？')"
+            >
                 @csrf
                 @method('PATCH')
                 <x-form.button variant="caution">予約を取り消す</x-form.button>
@@ -130,7 +150,11 @@
         @endcan
         {{-- 非公開化 --}}
         @can('unpublish', $article)
-            <form action="{{ route('articles.unpublish', $article) }}" method="POST" class="flex flex-col">
+            <form action="{{ route('articles.unpublish', $article) }}" 
+                method="POST"
+                class="flex flex-col"
+                onsubmit="return confirm('非公開にしてもよろしいですか？')"
+            >
                 @csrf
                 @method('PATCH')
                 <x-form.button variant="caution">非公開にする</x-form.button>
@@ -143,7 +167,11 @@
     @can('delete', $article)
         <x-ui.frame mobile>
             <x-ui.title title="技術記事の削除" size="md" icon="trash"/>
-            <form action="{{ route('articles.destroy', $article) }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('articles.destroy', $article) }}"
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('削除してもよろしいですか？')"
+            >
                 @csrf
                 @method('DELETE')
                 <x-form.button variant="danger">削除する</x-form.button>
@@ -157,15 +185,7 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame variant="secondary" type="fill">
-
-    <x-ui.title title="記事本文" size="md">
-        プレビュー
-    </x-ui.title>
-
-</x-ui.frame>
-
-<x-ui.frame>
+<x-ui.frame mobile>
     <div>{{ $article->content}}</div>
 </x-ui.frame>
 

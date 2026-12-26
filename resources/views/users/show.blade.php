@@ -5,7 +5,6 @@
 {{-- ======================================== --}}
 <x-slot:top>
 
-
     <x-ui.title title="ユーザー詳細" icon="user-round" size="lg">
         @can('viewAny', App\Models\User::class)
         <x-ui.button href="{{ route('users.index') }}" variant="secondary">
@@ -23,18 +22,13 @@
     <!-- 更新操作 -->
     <x-ui.frame mobile>
         <x-ui.title title="ユーザー情報" size="md" icon="info" />
-        {{-- 基本情報 --}}
-        <div class="grid grid-cols-1 @wide:grid-cols-2 gap-2">
-            <x-ui.content title="作成日時">
-                {{ $user->created_at->format('Y/m/d H:i') }}
-            </x-ui.content>
-            <x-ui.content title="更新日時">
-                {{ $user->updated_at->format('Y/m/d H:i') }}
-            </x-ui.content>
-        </div>
-        <x-ui.divider />
+
         @can('update', $user)
-            <form action="{{ route('users.update', $user) }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('users.update', $user) }}" 
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('更新してもよろしいですか？')"
+            >
                 @csrf
                 @method('PUT')
                 <x-form.input
@@ -70,6 +64,18 @@
                 {{ $user->email }}
             </x-ui.content>
         @endcan
+
+        <x-ui.divider />
+        {{-- 基本情報 --}}
+        <div class="grid grid-cols-1 @wide:grid-cols-2 gap-2">
+            <x-ui.content title="作成日時">
+                {{ $user->created_at->format('Y/m/d H:i') }}
+            </x-ui.content>
+            <x-ui.content title="更新日時">
+                {{ $user->updated_at->format('Y/m/d H:i') }}
+            </x-ui.content>
+        </div>
+
     </x-ui.frame>
 
     <!-- ログアウト -->
@@ -88,7 +94,11 @@
     @can('delete', $user)
         <x-ui.frame mobile>
             <x-ui.title title="ユーザーの削除" size="md" icon="trash"/>
-            <form action="{{ route('users.destroy', $user) }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('users.destroy', $user) }}"
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('削除してもよろしいですか？')"
+            >
                 @csrf
                 @method('DELETE')
                 <x-form.button variant="danger">削除する</x-form.button>
@@ -102,7 +112,7 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame>
+<x-ui.frame mobile>
     ここに記事を作った数などの統計が来る予定です
 </x-ui.frame>
 

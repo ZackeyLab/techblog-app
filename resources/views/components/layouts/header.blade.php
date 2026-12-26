@@ -28,8 +28,8 @@
                     </div>
                 </x-ui.button>
             @else
-                <x-ui.button variant="primary" :href="route('login')" aria-label="ログイン">
-                    <x-lucide-log-in class="size-6" />
+                <x-ui.button :href="route('login')" variant="surface">
+                    ログイン
                 </x-ui.button>
             @endauth
         </div>

@@ -43,6 +43,16 @@
                         type="password"
                         autocomplete="password"
                     />
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1"
+                            class="size-4 accent-primary"
+                            @checked(old('remember'))
+                        />
+                        <span class="text-sm">ログイン状態を保持する</span>
+                    </label>
                     <x-form.button>
                         ログイン
                     </x-form.button>

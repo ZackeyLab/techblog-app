@@ -35,9 +35,13 @@
 
     <!-- 登録操作 -->
     @can('store', App\Models\Article::class)
-        <x-ui.frame>
+        <x-ui.frame mobile>
             <x-ui.title title="技術記事の作成" size="md" icon="plus" />
-            <form action="{{ route('articles.store') }}" method="POST" class="flex flex-col gap-2">
+            <form action="{{ route('articles.store') }}"
+                method="POST"
+                class="flex flex-col gap-2"
+                onsubmit="return confirm('登録してもよろしいですか？')"
+            >
                 @csrf
                 <x-form.input name="title" label="タイトル" />
                 <x-form.button variant="primary">登録する</x-form.button>
@@ -46,7 +50,7 @@
     @endcan
 
     <!-- フィルタ -->
-    <x-ui.frame>
+    <x-ui.frame mobile>
         <x-ui.title title="フィルタ" size="md" icon="list-filter" />
         <form action="{{ route('articles.index') }}" method="GET" class="flex flex-col gap-2">
             <x-form.search name="search" label="タイトルを検索" />
@@ -87,7 +91,7 @@
     </x-ui.frame>
 
     <!-- ソート -->
-    <x-ui.frame>
+    <x-ui.frame mobile>
         <x-ui.title title="ソート" size="md" icon="arrow-down-up" />
         <x-form.sort
             :action="route('articles.index')"
@@ -101,7 +105,7 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame variant="secondary" type="fill">
+<x-ui.frame mobile variant="secondary" type="fill">
 
     <x-ui.title title="ページネーション" size="md">
         全 {{ $articles->total() }} 件
@@ -111,7 +115,7 @@
 
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">
     @forelse ($articles as $article)
-        <x-ui.frame>
+        <x-ui.frame mobile>
             <x-ui.title title="{{ $article->title }}" size="md" >
                 <a href="{{ route('articles.show', $article) }}">
                     <x-lucide-chevron-right class="size-6" />
