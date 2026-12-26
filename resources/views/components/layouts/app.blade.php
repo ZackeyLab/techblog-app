@@ -18,7 +18,7 @@
         <x-layouts.alert />
 
         @isset($top)
-            <div class="w-full p-4 mobile:p-0">
+            <div class="w-full flex flex-col gap-2 p-4 mobile:p-0">
                 {{ $top }}
             </div>
         @endisset

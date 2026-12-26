@@ -1,60 +1,59 @@
 <?php
 
 namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Carbon\Carbon;
+use Illuminate\Validation\ValidationException;
+use App\Http\Requests\Article\IndexRequest;
+use App\Http\Requests\Article\ScheduleRequest;
+use App\Http\Requests\Article\StoreRequest;
+use App\Http\Requests\Article\UpdateRequest;
 use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
 use App\Models\Category;
 use App\Models\Tag;
 use App\Models\Article;
+use App\Models\User;
 
 class ArticleController extends Controller
 {
-    public function index(Request $request): View
+    public function index(IndexRequest $request): View
     {
-        $articles = Article::query()->with('user', 'category', 'tags');
+        $validated = $request->validated();
 
-        // 検索
-        if ($request->filled('search')) {
-            $articles->where(
-                'title', 'like', '%' . $request->input('search') . '%'
-            );
-        }
-        // カテゴリでのフィルタ
-        if ($request->filled('category')) {
-            $articles->where('category_id', $request->input('category'));
-        }
-        // タグでのフィルタ
-        if ($request->filled('tag')) {
-            $articles->whereHas('tags', function ($query) use ($request) {
-                $query->where('id', $request->input('tag'));
-            });
-        }
-
-        $articles = $articles->paginate(10);
-
-
+        $articles = Article::query()->with('user', 'category', 'tags')
+            ->filter($validated)
+            ->sort(
+                $validated['sort_by'] ?? null,
+                $validated['sort_order'] ?? null
+            )
+            ->paginate(10)->withQueryString();
 
         $categories = Category::all();
         $tags = Tag::all();
-        return view('articles.index', compact('articles', 'categories', 'tags'));
+        $users = User::all();
+
+        return view('articles.index', compact('articles', 'categories', 'tags', 'users'));
     }
 
     public function show(Article $article): View
     {
         $categories = Category::all();
         $tags = Tag::all();
-        return view('articles.show', compact('article', 'categories', 'tags'));
+        $users = User::all();
+        return view('articles.show', compact('article', 'categories', 'tags', 'users'));
     }
 
-    public function store(Request $request)
+    public function store(StoreRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:100',
-        ]);
+        Gate::authorize('create', Article::class);
+
+        $validated = $request->validated();
 
         $article = Article::create([
-            'user_id' => auth()->id(),
+            'user_id' => $request->user()->id,
             'title' => $validated['title'],
             'content' => "# はじめに\n\n本文を入力してください。",
         ]);
@@ -63,16 +62,112 @@ class ArticleController extends Controller
             ->with('success', '記事を作成しました。');
     }
 
-    public function update(Request $request, Article $article)
+    public function update(UpdateRequest $request, Article $article): RedirectResponse|JsonResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:100',
-            'content' => 'required|string',
-        ]);
+        Gate::authorize('update', $article);
 
-        $article->update($validated);
+        $validated = $request->validated();
+
+        DB::transaction(function () use ($article, $validated) {
+            if (array_key_exists('tag_ids', $validated)) {
+                $article->tags()->sync($validated['tag_ids']);
+                unset($validated['tag_ids']);
+            }
+
+            $article->update($validated);
+        });
+
+        if ($request->expectsJson()) {
+            return response()->json(['success' => true]);
+        }
 
         return redirect()->route('articles.show', $article)
             ->with('success', '記事を更新しました。');
     }
+
+    public function destroy(Article $article): RedirectResponse
+    {
+        Gate::authorize('delete', $article);
+
+        DB::transaction(function () use ($article) {
+            $article->tags()->detach();
+            $article->delete();
+        });
+
+        return redirect()->route('articles.index')
+            ->with('success', '記事を削除しました。');
+    }
+
+    // --------------------------------
+
+    // 即時公開
+    public function publish(Article $article): RedirectResponse
+    {
+        Gate::authorize('publish', $article);
+
+        $article->update([
+            'is_published' => true,
+            'published_at' => now(),
+        ]);
+
+        return redirect()->route('articles.show', $article)
+            ->with('success', '記事を公開しました。');
+    }
+
+    // 非公開化
+    public function unpublish(Article $article): RedirectResponse
+    {
+        Gate::authorize('unpublish', $article);
+
+        $article->update([
+            'is_published' => false,
+        ]);
+
+        return redirect()->route('articles.show', $article)
+            ->with('success', '記事を非公開にしました。');
+    }
+
+    // 公開予約・予約変更
+    public function schedule(ScheduleRequest $request, Article $article): RedirectResponse
+    {
+        Gate::authorize('schedule', $article);
+
+        $publishedAt = Carbon::createFromFormat(
+            '!Y-m-d\TH:i',
+            $request->validated('published_at'),
+            'Asia/Tokyo'
+        )->setTimezone(config('app.timezone'));
+
+        if ($publishedAt->lte(now())) {
+            throw ValidationException::withMessages([
+                'published_at' => '未来の日時を指定してください。',
+            ]);
+        }
+
+        $article->update([
+            'is_published' => true,
+            'published_at' => $publishedAt,
+        ]);
+
+        return redirect()->route('articles.show', $article)
+            ->with('success', '公開を予約しました。');
+    }
+
+    // 予約取消
+    public function cancelSchedule(Article $article): RedirectResponse
+    {
+        Gate::authorize('cancelSchedule', $article);
+
+        $article->update([
+            'is_published' => false,
+            'published_at' => null,
+        ]);
+
+        return redirect()->route('articles.show', $article)
+            ->with('success', '公開予約を取り消しました。');
+    }
+
+
+
+
 }

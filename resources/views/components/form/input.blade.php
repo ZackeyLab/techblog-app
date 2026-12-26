@@ -8,7 +8,7 @@
 
 <div class="flex flex-col">
     <label for="{{ $name }}"
-        class="block text-sm text-primary">
+        class="block text-sm text-primary-soft">
         {{ $label }}
     </label>
 

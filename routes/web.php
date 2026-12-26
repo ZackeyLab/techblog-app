@@ -31,6 +31,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
     Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
     Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+    Route::patch('/articles/{article}/publish', [ArticleController::class, 'publish'])->name('articles.publish');
+    Route::patch('/articles/{article}/unpublish', [ArticleController::class, 'unpublish'])->name('articles.unpublish');
+    Route::patch('/articles/{article}/schedule', [ArticleController::class, 'schedule'])->name('articles.schedule');
+    Route::patch('/articles/{article}/cancel-schedule', [ArticleController::class, 'cancelSchedule'])->name('articles.cancel-schedule');
     // カテゴリ
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
     Route::get('/categories/{category}', [CategoryController::class, 'show'])->name('categories.show');

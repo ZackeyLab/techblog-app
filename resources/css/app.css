@@ -13,7 +13,8 @@
 @theme {
     --breakpoint-mobile: 40rem; /* 40rem 640px */
     --breakpoint-wide: 60rem;   /* 60rem 960px */
-    --container-wide: 50rem;    /* 50rem 800px */
+
+    --container-wide: 50em;  /* 40rem 640px */
 }
 
 
