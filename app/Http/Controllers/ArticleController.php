@@ -46,7 +46,7 @@ class ArticleController extends Controller
 
     public function store(StoreRequest $request): RedirectResponse
     {
-        Gate::authorize('create', Article::class);
+        Gate::authorize('store', Article::class);
 
         $validated = $request->validated();
 

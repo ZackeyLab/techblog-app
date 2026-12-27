@@ -62,6 +62,11 @@ class Category extends Model
 
         $sortOrder = $sortOrder === 'asc' ? 'asc' : 'desc';
 
+        // 使用数順の場合のみ集計
+        if ($sortBy === 'articles_count') {
+            $query->withCount('articles');
+        }
+        
         return $query->orderBy($sortBy, $sortOrder)->orderBy('id', $sortOrder);
     }
 }

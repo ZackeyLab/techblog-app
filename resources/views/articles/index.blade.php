@@ -124,8 +124,8 @@
             </x-ui.title>
             <div class="flex justify-start items-center gap-2">
                 <x-articles.status :article="$article" />
-                @if ($article->status === 'published' || $article->status === 'scheduled')
-                    <x-ui.content :title="$article->published_at->format('Y/m/d H:i')" />
+                @if ($article->status === 'scheduled')
+                    <x-ui.content :title="'あと ' . $article->timeUntilPublished()" />
                 @endif
             </div>
         </x-ui.frame>

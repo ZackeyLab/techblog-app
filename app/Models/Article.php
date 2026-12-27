@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -87,6 +88,21 @@ class Article extends Model
                 $this->published_at !== null => 'private',
                 default => 'draft',
             }
+        );
+    }
+
+    // 公開までの残り時間
+    public function timeUntilPublished(): ?string
+    {
+        if (!$this->isScheduled()) {
+            return null;
+        }
+
+        return $this->published_at->copy()->locale('ja')->diffForHumans(
+            now(),
+            CarbonInterface::DIFF_ABSOLUTE,
+            false,
+            2
         );
     }
 
