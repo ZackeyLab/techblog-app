@@ -117,17 +117,40 @@
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">
     @forelse ($articles as $article)
         <x-ui.frame mobile>
-            <x-ui.title title="{{ $article->title }}" size="md" >
-                <a href="{{ route('articles.show', $article) }}">
-                    <x-lucide-chevron-right class="size-6" />
-                </a>
-            </x-ui.title>
-            <div class="flex justify-start items-center gap-2">
-                <x-articles.status :article="$article" />
-                @if ($article->status === 'scheduled')
-                    <x-ui.content :title="'あと ' . $article->timeUntilPublished()" />
-                @endif
+
+            <div class=" w-full flex items-center gap-2">
+                {{-- サムネイル --}}
+                <div class="h-12 aspect-video rounded-lg overflow-hidden bg-primary-bg shrink-0">
+                    @if ($article->media)
+                        <img
+                            src="{{ $article->media->url() }}"
+                            alt="{{ $article->title }}"
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                        />
+                    @else
+                        <div class="w-full h-full flex items-center
+                            justify-center text-primary-soft">
+                            <x-lucide-image class="size-10" />
+                        </div>
+                    @endif
+                </div>
+                {{-- タイトル＋公開 --}}
+                <div class="flex-1 min-w-0 flex flex-col gap-2">
+                    <x-ui.title title="{{ $article->title }}" size="md" >
+                        <a href="{{ route('articles.show', $article) }}">
+                            <x-lucide-chevron-right class="size-6" />
+                        </a>
+                    </x-ui.title>
+                    <div class="flex justify-start items-center gap-2">
+                        <x-articles.status :article="$article" />
+                        @if ($article->status === 'scheduled')
+                            <x-ui.content :title="'あと ' . $article->timeUntilPublished()" />
+                        @endif
+                    </div>
+                </div>
             </div>
+
         </x-ui.frame>
     @empty
         <div class="w-full p-4">

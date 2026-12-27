@@ -55,6 +55,12 @@
                     :options="$tagOptions"
                     :value="$article->tags->modelKeys()"
                 />
+                <x-form.media-select
+                    name="media_id"
+                    label="サムネイル"
+                    :items="$mediaItems"
+                    :value="$article->media_id"
+                />
                 <x-form.button variant="primary">更新する</x-form.button>
             </form>
         @else

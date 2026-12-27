@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Gate;
 use Carbon\Carbon;
+use App\Models\Media;
 use Illuminate\Validation\ValidationException;
 use App\Http\Requests\Article\IndexRequest;
 use App\Http\Requests\Article\ScheduleRequest;
@@ -32,7 +33,7 @@ class ArticleController extends Controller
         $categories = Category::all();
         $tags = Tag::all();
         $users = User::all();
-
+        
         return view('articles.index', compact('articles', 'categories', 'tags', 'users'));
     }
 
@@ -41,7 +42,8 @@ class ArticleController extends Controller
         $categories = Category::all();
         $tags = Tag::all();
         $users = User::all();
-        return view('articles.show', compact('article', 'categories', 'tags', 'users'));
+        $mediaItems = Media::latest()->get();
+        return view('articles.show', compact('article', 'categories', 'tags', 'users', 'mediaItems'));
     }
 
     public function store(StoreRequest $request): RedirectResponse

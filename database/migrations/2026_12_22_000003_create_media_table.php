@@ -10,7 +10,8 @@ return new class extends Migration
     {
         Schema::create('media', function (Blueprint $table) {
             $table->ulid('id')->primary();
-            $table->string('path');
+            $table->string('name');
+            $table->string('path')->unique();
             $table->timestamps();
         });
     }
