@@ -124,14 +124,14 @@
                     @if ($article->media)
                         <img
                             src="{{ $article->media->url() }}"
-                            alt="{{ $article->title }}"
+                            alt="{{ $article->media->name }}"
                             loading="lazy"
                             class="w-full h-full object-cover"
                         />
                     @else
                         <div class="w-full h-full flex items-center
                             justify-center text-primary-soft">
-                            <x-lucide-image class="size-10" />
+                            <x-lucide-image class="size-8" />
                         </div>
                     @endif
                 </div>

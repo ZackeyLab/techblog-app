@@ -3,7 +3,7 @@
 @php
     [$label, $style] = match ($article->status) {
         'published' => ['公開中', 'variant-safe-soft'],
-        'scheduled' => ['公開予約', 'variant-caution-soft'],
+        'scheduled' => ['予約中', 'variant-caution-soft'],
         'private' => ['非公開', 'variant-danger-soft'],
         default => ['下書き', 'variant-secondary-soft'],
     };
