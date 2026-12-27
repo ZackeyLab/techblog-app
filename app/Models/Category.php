@@ -15,8 +15,6 @@ class Category extends Model
         'name',
     ];
 
-
-
     // ================================================================
     // リレーション
     // ================================================================
@@ -66,7 +64,7 @@ class Category extends Model
         if ($sortBy === 'articles_count') {
             $query->withCount('articles');
         }
-        
+
         return $query->orderBy($sortBy, $sortOrder)->orderBy('id', $sortOrder);
     }
 }

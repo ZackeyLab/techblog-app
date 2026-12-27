@@ -11,7 +11,6 @@ return new class extends Migration
         Schema::create('article_tag', function (Blueprint $table) {
             $table->foreignUlid('article_id')->constrained()->cascadeOnDelete();
             $table->foreignUlid('tag_id')->constrained()->restrictOnDelete();
-            $table->timestamps();
             $table->primary(['article_id', 'tag_id']);
         });
     }

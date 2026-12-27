@@ -1,6 +1,9 @@
 @php
     $categoryOptions = $categories->pluck('name', 'id')->prepend('未選択', '');
     $tagOptions = $tags->pluck('name', 'id');
+
+    $editing = request('mode') === 'edit'
+        && auth()->user()->can('update', $article);
 @endphp
 
 
@@ -189,7 +192,58 @@
 {{-- ======================================== --}}
 
 <x-ui.frame mobile>
-    <div>{{ $article->content}}</div>
+    @can('update', $article)
+        <x-ui.title title="記事本文" size="md" icon="pencil" >
+            @if ($editing)
+                <x-form.button
+                    form="article-content-form"
+                    variant="primary"
+                    type="submit"
+                >
+                    保存してプレビュー
+                </x-form.button>
+            @else
+                <x-ui.button
+                    type="link"
+                    variant="primary"
+                    href="{{ route('articles.show', [
+                        'article' => $article,
+                        'mode' => 'edit',
+                    ]) }}"
+                >
+                    編集する
+                </x-ui.button>
+            @endif
+        </x-ui.title>
+        <x-ui.divider />
+    @endcan
+    @if ($editing)
+        <form
+            id="article-content-form"
+            action="{{ route('articles.update', $article) }}"
+            method="POST"
+            class="flex flex-col gap-2"
+        >
+            @csrf
+            @method('PUT')
+
+            <textarea
+                name="content"
+                wrap="off"
+                spellcheck="false"
+                class="w-full min-w-0 h-[70dvh] min-h-96
+                    p-4 rounded-lg border border-border
+                    font-mono text-base leading-relaxed
+                    whitespace-pre overflow-auto resize-y"
+            >{{ old('content', $article->content) }}</textarea>
+
+            @error('content')
+                <p class="text-sm text-danger">{{ $message }}</p>
+            @enderror
+        </form>
+    @else
+        <x-articles.preview :content="$article->content" />
+    @endif
 </x-ui.frame>
 
 {{-- ======================================== --}}
