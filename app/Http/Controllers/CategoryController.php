@@ -2,71 +2,49 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\Category\IndexRequest;
+use App\Http\Requests\Category\StoreRequest;
+use App\Http\Requests\Category\UpdateRequest;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use App\Models\Category;
 
 class CategoryController extends Controller
 {
-    public function index(Request $request): View
+    public function index(IndexRequest $request): View
     {
-        $categories = Category::query()->withCount('articles');
+        $validated = $request->validated();
 
-        // 名前検索
-        if ($request->filled('search')) {
-            $categories->where(
-                'name', 'like', '%' . $request->input('search') . '%'
-            );
-        }
-
-        // 使用状況
-        if ($request->input('usage') === 'is_used') {
-            $categories->has('articles');
-        } elseif ($request->input('usage') === 'not_used') {
-            $categories->doesntHave('articles');
-        }
-
-        // ソート
-        $sortBy = $request->input('sort_by', 'created_at');
-        $sortOrder = $request->input('sort_order', 'desc');
-
-        if (!in_array($sortBy, ['name', 'created_at', 'updated_at', 'articles_count'], true)) {
-            $sortBy = 'created_at';
-        }
-
-        if (!in_array($sortOrder, ['asc', 'desc'], true)) {
-            $sortOrder = 'desc';
-        }
-
-        $categories = $categories
-            ->orderBy($sortBy, $sortOrder)
-            ->paginate(20)
-            ->withQueryString();
+        $categories = Category::query()->with('articles')
+            ->filter($validated)
+            ->sort($validated['sort_by'] ?? null, $validated['sort_order'] ?? null)
+            ->paginate(20)->withQueryString();
 
         return view('categories.index', compact('categories'));
     }
 
     public function show(Category $category): View
     {
+        $category->loadCount('articles');
+
         return view('categories.show', compact('category'));
     }
 
-    public function store(): RedirectResponse
+    public function store(StoreRequest $request): RedirectResponse
     {
-        $category = Category::create(request()->validate([
-            'name' => 'required|string|max:50',
-        ]));
+        $validated = $request->validated();
 
-        return redirect()->route('categories.index')
+        $category = Category::create($validated);
+
+        return redirect()->route('categories.show', $category)
             ->with('success', 'カテゴリを追加しました。');
     }
 
-    public function update(Category $category): RedirectResponse
+    public function update(UpdateRequest $request, Category $category): RedirectResponse
     {
-        $category->update(request()->validate([
-            'name' => 'required|string|max:50',
-        ]));
+        $validated = $request->validated();
+
+        $category->update($validated);
 
         return redirect()->route('categories.show', $category)
             ->with('success', 'カテゴリ情報を更新しました。');
@@ -74,6 +52,10 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
+        if ($category->articles()->exists()) {
+            return back()
+                ->with('error', '使用中のカテゴリは削除できません。');
+        }
 
         $category->delete();
 

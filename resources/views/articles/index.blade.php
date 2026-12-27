@@ -16,6 +16,7 @@
         'updated_at' => '更新順',
         'published_at' => '公開日時順',
         'title' => 'タイトル順',
+        'views' => '閲覧数順',
     ];
 @endphp
 
@@ -121,8 +122,11 @@
                     <x-lucide-chevron-right class="size-6" />
                 </a>
             </x-ui.title>
-            <div>
+            <div class="flex justify-start items-center gap-2">
                 <x-articles.status :article="$article" />
+                @if ($article->status === 'published' || $article->status === 'scheduled')
+                    <x-ui.content :title="$article->published_at->format('Y/m/d H:i')" />
+                @endif
             </div>
         </x-ui.frame>
     @empty

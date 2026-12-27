@@ -69,7 +69,10 @@
         <x-ui.divider />
 
         {{-- 基本情報 --}}
-        <div class="grid grid-cols-1 @wide:grid-cols-3 gap-2">
+        <div class="grid grid-cols-1 @wide:grid-cols-2 gap-2">
+            <x-ui.content title="閲覧数">
+                {{ $article->views }}
+            </x-ui.content>
             <x-ui.content title="作成者">
                 {{ $article->user->name }}
             </x-ui.content>

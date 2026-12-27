@@ -88,6 +88,9 @@
                     <x-lucide-arrow-right class="size-6" />
                 </a>
             </x-ui.title>
+            <div class="flex justify-start items-center gap-2">
+                <x-ui.content :title="' 使用数：' . count($category->articles)" />
+            </div>
         </x-ui.frame>
     @empty
         <div class="w-full p-4">

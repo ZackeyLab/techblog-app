@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
+use Illuminate\Database\Eloquent\Builder;
 
 class Category extends Model
 {
@@ -14,8 +15,53 @@ class Category extends Model
         'name',
     ];
 
+
+
+    // ================================================================
+    // リレーション
+    // ================================================================
+
     public function articles(): HasMany
     {
         return $this->hasMany(Article::class);
+    }
+
+    // ================================================================
+    // スコープ
+    // ================================================================
+
+    // フィルタ
+    public function scopeFilter(Builder $query, array $filters): Builder
+    {
+        // 名前検索
+        if (filled($filters['search'] ?? null)) {
+            $query->where('name', 'like', '%' . $filters['search'] . '%');
+        }
+
+        // 使用状況
+        if (filled($filters['usage'] ?? null)) {
+            if ($filters['usage'] === 'is_used') {
+                $query->has('articles');
+            } elseif ($filters['usage'] === 'not_used') {
+                $query->doesntHave('articles');
+            }
+        }
+
+        return $query;
+    }
+
+    // ソート
+    public function scopeSort(Builder $query, ?string $sortBy = null, ?string $sortOrder = null): Builder
+    {
+        $sortBy = in_array($sortBy, [
+            'name',
+            'created_at',
+            'updated_at',
+            'articles_count',
+        ], true) ? $sortBy : 'created_at';
+
+        $sortOrder = $sortOrder === 'asc' ? 'asc' : 'desc';
+
+        return $query->orderBy($sortBy, $sortOrder)->orderBy('id', $sortOrder);
     }
 }

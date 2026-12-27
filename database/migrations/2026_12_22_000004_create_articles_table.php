@@ -21,6 +21,8 @@ return new class extends Migration
             $table->boolean('is_published')->default(false);
             $table->timestamp('published_at')->nullable();
             $table->timestamps();
+            // 閲覧数
+            $table->unsignedBigInteger('views')->default(0);
             // インデックスの作成
             $table->index(['is_published', 'published_at']);
         });

@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Gate;
 use Carbon\Carbon;
 use Illuminate\Validation\ValidationException;
@@ -25,10 +26,7 @@ class ArticleController extends Controller
 
         $articles = Article::query()->with('user', 'category', 'tags')
             ->filter($validated)
-            ->sort(
-                $validated['sort_by'] ?? null,
-                $validated['sort_order'] ?? null
-            )
+            ->sort($validated['sort_by'] ?? null, $validated['sort_order'] ?? null)
             ->paginate(10)->withQueryString();
 
         $categories = Category::all();

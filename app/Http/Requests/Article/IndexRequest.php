@@ -30,6 +30,7 @@ class IndexRequest extends FormRequest
             // ソート
             'sort_by' => ['nullable',Rule::in([
                 'title',
+                'views',
                 'created_at',
                 'updated_at',
                 'published_at',
