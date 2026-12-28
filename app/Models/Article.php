@@ -162,4 +162,12 @@ class Article extends Model
 
         return $query->orderBy($sortBy, $sortOrder)->orderBy('id', $sortOrder);
     }
+
+    // 公開済みの記事のみ取得（API用）
+    public function scopePublished(Builder $query): Builder
+    {
+        return $query
+            ->where('is_published', true)
+            ->where('published_at', '<=', now());
+    }
 }
