@@ -1,7 +1,7 @@
 @php
     $items = [
         ['label' => 'ホーム', 'route' => 'home', 'icon' => 'home'],
-        ['label' => '記事', 'route' => 'articles.index', 'icon' => 'file-text'],
+        ['label' => 'ブログ', 'route' => 'articles.index', 'icon' => 'file-text'],
         ['label' => 'メディア', 'route' => 'media.index', 'icon' => 'image'],
         ['label' => 'カテゴリ', 'route' => 'categories.index', 'icon' => 'folder'],
         ['label' => 'タグ', 'route' => 'tags.index', 'icon' => 'tag'],
@@ -31,7 +31,7 @@
 
             @class([
                 'flex flex-1 mobile:flex-none flex-col mobile:flex-row items-center justify-center gap-1 px-2 py-1.5 rounded-lg',
-                'variant-primary-fill' => $active,
+                'variant-primary-soft mobile:variant-primary-fill' => $active,
                 'text-primary'      => $enabled && !$active,
                 'text-primary-soft' => !$enabled,
             ])

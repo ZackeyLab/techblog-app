@@ -53,7 +53,7 @@
                 :value="request('usage', '')"
                 :instant="true"
             />
-            <x-ui.button type="link" href="{{ route('media.index') }}" variant="secondary">
+            <x-ui.button type="link" href="{{ route('media.index') }}">
                 リセット
             </x-ui.button>
         </form>

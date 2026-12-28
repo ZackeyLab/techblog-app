@@ -1,5 +1,5 @@
 @props([
-    'variant' => 'surface',
+    'variant' => 'primary',
     'size' => 'lg',
     'href' => null,
 ])

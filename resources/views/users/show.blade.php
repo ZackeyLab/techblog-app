@@ -7,7 +7,7 @@
 
     <x-ui.title title="ユーザー詳細" icon="user-round" size="lg">
         @can('viewAny', App\Models\User::class)
-        <x-ui.button href="{{ route('users.index') }}" variant="secondary">
+        <x-ui.button href="{{ route('users.index') }}">
             ユーザー一覧
         </x-ui.button>
         @endcan
@@ -84,7 +84,7 @@
             <x-ui.title title="ログアウト" size="md" icon="log-out"/>
             <form action="{{ route('logout') }}" method="POST" class="flex flex-col gap-2">
                 @csrf
-                <x-form.button variant="secondary">ログアウト</x-form.button>
+                <x-form.button>ログアウト</x-form.button>
             </form>
         </x-ui.frame>
     @endif

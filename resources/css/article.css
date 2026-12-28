@@ -1,6 +1,6 @@
 @layer components {
     .article-content {
-        @apply min-w-0 text-base leading-relaxed break-words;
+        @apply min-w-0 text-base leading-relaxed break-words text-gray-800;
     }
 
     /* 見出し */
@@ -9,7 +9,8 @@
     }
 
     .article-content h2 {
-        @apply text-2xl font-bold mt-8 mb-4 pb-2 border-b border-border;
+        @apply text-2xl font-bold mt-8 mb-4 pb-2
+            border-b border-gray-300 dark:border-stone-700;
     }
 
     .article-content h3 {
@@ -42,23 +43,25 @@
 
     /* リンク */
     .article-content a {
-        @apply text-accent underline;
+        @apply text-blue-600 dark:text-blue-400 underline;
     }
 
     /* 引用 */
     .article-content blockquote {
-        @apply border-l-4 border-border pl-4 my-4 text-primary-soft;
+        @apply border-l-4 border-gray-300 dark:border-gray-700
+            pl-4 my-4 text-gray-500 dark:text-gray-400;
     }
 
     /* コードブロック */
     .article-content pre {
-        @apply bg-slate-900 text-slate-100 rounded-lg
+        @apply bg-gray-800 text-gray-100 rounded-lg
             p-4 my-4 overflow-x-auto text-sm;
     }
 
     /* インラインコード */
     .article-content :not(pre) > code {
-        @apply bg-primary-bg rounded px-1.5 py-0.5 text-sm font-mono;
+        @apply bg-gray-200 dark:bg-gray-800
+            rounded px-1.5 py-0.5 text-sm font-mono;
     }
 
     /* テーブル */
@@ -67,12 +70,13 @@
     }
 
     .article-content th {
-        @apply bg-primary-bg font-bold;
+        @apply bg-gray-100 dark:bg-gray-800 font-bold;
     }
 
     .article-content th,
     .article-content td {
-        @apply border border-border px-3 py-2 text-left;
+        @apply border border-gray-300 dark:border-gray-700
+            px-3 py-2 text-left;
     }
 
     /* 画像 */
@@ -82,7 +86,7 @@
 
     /* 区切り線 */
     .article-content hr {
-        @apply border-border my-8;
+        @apply border-stone-300 dark:border-stone-700 my-8;
     }
 
     /* 先頭と末尾の余白調整 */

@@ -23,7 +23,7 @@
         <form action="{{ route('media.update', $media) }}"
             method="POST"
             enctype="multipart/form-data"
-            class="flex flex-col gap-4"
+            class="flex flex-col gap-2"
             onsubmit="return confirm('更新してもよろしいですか？')"
         >
             @csrf

@@ -28,7 +28,7 @@
 
     <!-- 更新操作 -->
     <x-ui.frame mobile>
-        <x-ui.title title="技術記事情報" size="md" icon="info" />
+        <x-ui.title title="ブログ情報" size="md" icon="info" />
 
         @can('update', $article)
             <form action="{{ route('articles.update', $article) }}"
@@ -61,7 +61,7 @@
                     :items="$mediaItems"
                     :value="$article->media_id"
                 />
-                <x-form.button variant="primary">更新する</x-form.button>
+                <x-form.button>更新する</x-form.button>
             </form>
         @else
             <x-ui.content title="タイトル">
@@ -131,7 +131,7 @@
                         : ''"
                     required
                 />
-                <x-form.button variant="primary">
+                <x-form.button>
                     {{ $article->isScheduled() ? '予約日時を更新' : '予約日時を設定' }}
                 </x-form.button>
             </form>
@@ -239,7 +239,7 @@
                 spellcheck="false"
                 class="w-full min-w-0 h-[70dvh] min-h-96
                     p-4 rounded-lg border border-border
-                    font-mono text-base leading-relaxed
+                    font-mono text-sm leading-relaxed
                     whitespace-pre overflow-auto resize-y"
             >{{ old('content', $article->content) }}</textarea>
 

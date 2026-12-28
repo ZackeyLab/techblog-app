@@ -37,7 +37,7 @@
     <!-- 登録操作 -->
     @can('store', App\Models\Article::class)
         <x-ui.frame mobile>
-            <x-ui.title title="技術記事の作成" size="md" icon="plus" />
+            <x-ui.title title="ブログの作成" size="md" icon="plus" />
             <form action="{{ route('articles.store') }}"
                 method="POST"
                 class="flex flex-col gap-2"
@@ -85,7 +85,7 @@
                     :instant="true"
                 />
             </div>
-            <x-ui.button type="link" href="{{ route('articles.index') }}" variant="secondary">
+            <x-ui.button type="link" href="{{ route('articles.index') }}">
                 リセット
             </x-ui.button>
         </form>
@@ -120,7 +120,7 @@
 
             <div class=" w-full flex items-center gap-2">
                 {{-- サムネイル --}}
-                <div class="h-12 aspect-video rounded-lg overflow-hidden bg-primary-bg shrink-0">
+                <div class="h-13 aspect-video rounded-lg overflow-hidden bg-primary-bg shrink-0">
                     @if ($article->media)
                         <img
                             src="{{ $article->media->url() }}"
@@ -154,7 +154,7 @@
         </x-ui.frame>
     @empty
         <div class="w-full p-4">
-            <p>記事が存在しません。新しく作成するか、フィルタを調整して下さい。</p>
+            <p>ブログが存在しません。新しく作成するか、フィルタを調整して下さい。</p>
         </div>
     @endforelse
 </div>

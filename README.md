@@ -1,131 +1,162 @@
-# Template App Laravel
+# TechblogApp
 
-ZackeyLabにおけるLaravelアプリケーションの開発・運用テンプレート。
+ZackeyLabにおける技術ブログの記事作成・編集・
+公開管理を行うコンテンツ管理システム（CMS）。
+
+## 主な機能
+
+- 記事の作成・編集・削除
+- Markdownによる記事管理
+- 即時公開・予約公開・非公開化
+- カテゴリ・タグ管理
+- メディア管理・サムネイル設定
+- 検索・フィルタ・ソート
+- ユーザー管理・権限制御
+- レスポンシブ・ダークモード対応
+
+## 使用技術
+
+| 項目 | 技術 |
+|---|---|
+| 言語 | PHP 8.5 / JavaScript |
+| フレームワーク | Laravel 13 |
+| フロントエンド | Blade / Alpine.js |
+| CSS | Tailwind CSS v4 |
+| ビルドツール | Vite |
+| 認証 | Laravel Fortify |
+| アイコン | Lucide |
+| データベース | MySQL |
+| Webサーバー | Apache |
+| 実行環境 | Docker / Docker Compose |
+
+## ディレクトリ構成
+
+```text
+techblog-app/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Requests/
+│   ├── Models/
+│   └── Policies/
+├── config/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── docker/
+├── public/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+├── storage/
+├── Dockerfile
+├── compose.yaml
+└── .env.example
+```
 
 ## コンテナ構成
 
-### Dockerfile構成内容
+| サービス名 | イメージ・ビルド | 用途 |
+|---|---|---|
+| app | Dockerfile | Laravelアプリケーション |
 
-|項目|設定|
-|:-|:-|
-|PHP|8.5|
-|Webサーバー|Apache|
-|Composer|2系|
-|Node.js|24系|
-|HTTPポート|80|
-|Viteポート|5173|
-|作業ディレクトリ|/var/www/html|
-|公開ディレクトリ|/var/www/html/public|
+## ポート構成
 
-### Docker Compose構成内容
+| サービス | プロトコル | 内部ポート | ホストポート |
+|---|---|---:|---:|
+| app | TCP | 80 | 8001 |
 
-|項目|設定|
-|:-|:-|
-|サービス名|app|
-|バインドIPアドレス|BIND_IP|
-|公開ポート番号|APP_PORT|
-|マウント方式|バインドマウント|
-|環境変数ファイル|.env|
-|再起動ポリシー|RESTART_POLICY|
+## 環境変数
 
-## 環境構築
+| 環境変数 | 用途 |
+|---|---|
+| APP_PORT | ホスト側の公開ポート |
+| APP_URL | アプリケーションのURL |
+| ADMIN_NAME | 初期管理者の名前 |
+| ADMIN_EMAIL | 初期管理者のメールアドレス |
+| ADMIN_PASSWORD | 初期管理者のパスワード |
+| DB_HOST | データベースの接続先 |
+| DB_DATABASE | データベース名 |
+| DB_USERNAME | データベースの接続ユーザー |
+| DB_PASSWORD | データベースのパスワード |
 
-Docker及びDocker Composeが導入されていることを前提とする。
+## ルーティング
 
-### 1. 環境変数ファイルの作成
+| メソッド | パス | 認証・権限 | 概要 |
+|---|---|---|---|
+| GET | / | 不要 | ホーム |
+| GET | /articles | 必要 | 記事一覧 |
+| GET | /articles/{article} | 必要 | 記事詳細 |
+| POST | /articles | 必要 | 記事作成 |
+| PUT | /articles/{article} | 作成者 | 記事更新 |
+| DELETE | /articles/{article} | 作成者 | 記事削除 |
+| PATCH | /articles/{article}/publish | 作成者 | 即時公開 |
+| PATCH | /articles/{article}/unpublish | 作成者 | 非公開化 |
+| PATCH | /articles/{article}/schedule | 作成者 | 公開予約 |
+| PATCH | /articles/{article}/cancel-schedule | 作成者 | 予約取消 |
 
-```bash
-cp .env.example .env
-```
+カテゴリ（`/categories`）、タグ（`/tags`）、
+メディア（`/media`）、ユーザー（`/users`）についても
+一覧・詳細・登録・更新・削除のルートを持つ。
 
-使用する環境に合わせて `.env` を編集する。
+## データベース構成
 
-|設定項目|開発環境|本番環境|
-|:-|:-|:-|
-|BIND_IP|127.0.0.1|0.0.0.0|
-|RESTART_POLICY|no|unless-stopped|
-|APP_ENV|local|production|
-|APP_DEBUG|true|false|
-|APP_URL|ローカルURL|公開URL|
-|LOG_LEVEL|debug|error|
+| テーブル名 | 用途 |
+|---|---|
+| users | ユーザー情報 |
+| articles | 技術記事情報 |
+| categories | カテゴリ情報 |
+| tags | タグ情報 |
+| article_tag | 記事とタグの中間テーブル |
+| media | メディア情報 |
 
-データベースの接続情報及び初期管理者アカウントを設定する。
-メールを使用する場合は、メールの接続情報も設定する。
+主要テーブルの主キーにはULIDを使用する。
 
-### 2. データベースの作成
+### 記事の公開状態
 
-DatabaseServerに接続し、`DB_DATABASE` に指定したデータベースを作成する。
+| 状態 | is_published | published_at |
+|---|---|---|
+| 下書き | false | null |
+| 公開予約 | true | 未来 |
+| 公開中 | true | 現在または過去 |
+| 非公開 | false | 過去 |
 
-### 3. コンテナのビルド・起動
+公開予約は日時に基づいて判定するため、
+スケジューラーによる公開処理は必要としない。
 
-```bash
-docker compose up -d --build
-```
+## 認証・権限
 
-### 4. PHP依存パッケージのインストール
+Laravel Fortifyによるセッション認証を使用する。
 
-開発環境：
+- 新規ユーザー登録は管理者のみ可能。
+- 記事の編集・削除・公開設定は作成者本人のみ可能。
+- 公開中の記事は編集・削除不可。
+- 使用中のカテゴリ・タグ・メディアは削除不可。
 
-```bash
-docker compose exec app composer install
-```
+## ストレージ
 
-本番環境：
+アップロードされた画像は `storage/app/public/media/`
+に保存する。
 
-```bash
-docker compose exec app composer install --no-dev --optimize-autoloader
-```
-
-### 5. アプリケーションキーの生成
-
-```bash
-docker compose exec app php artisan key:generate --force
-docker compose up -d --force-recreate
-```
-
-※ 初回構築時のみ実行する。
-
-### 6. 書き込み権限の設定
-
-```bash
-docker compose exec app chown -R www-data:www-data storage bootstrap/cache
-docker compose exec app chmod -R ug+rwX storage bootstrap/cache
-```
-
-### 7. フロントエンドのビルド
+初回構築時に公開ストレージのリンクを作成する。
 
 ```bash
-docker compose exec app npm ci
-docker compose exec app npm run build
+docker compose exec app php artisan storage:link
 ```
 
-### 8. データベースの初期化
+## 関連システム
 
-```bash
-docker compose exec app php artisan migrate --seed --force
-```
+- [DatabaseServer](https://github.com/ZackeyLab/database-server)
+- TechblogPage（開発予定）
 
-### 9. アプリケーションの最適化（本番環境のみ）
+## 関連ドキュメント
 
-```bash
-docker compose exec --user www-data app php artisan optimize
-```
+環境構築、開発およびコンテナ操作については、
+以下の共通ドキュメントを参照する。
 
-### 10. 動作確認
-
-ブラウザから `APP_URL` に設定したURLへアクセスし、
-初期管理者アカウントでログインする。
-
-## 起動・停止
-
-|操作|コマンド|
-|:-|:-|
-|起動|`docker compose up -d`|
-|停止|`docker compose stop`|
-|再起動|`docker compose restart`|
-|再作成|`docker compose up -d --force-recreate`|
-|再ビルド|`docker compose up -d --build`|
-|停止・削除|`docker compose down`|
-|稼働状態の確認|`docker compose ps`|
-|ログの確認|`docker compose logs -f app`|
-|コンテナ内への接続|`docker compose exec app bash`|
+- [初回構築手順](https://github.com/ZackeyLab/.github/blob/main/docs/setup.md)
+- [開発手順](https://github.com/ZackeyLab/.github/blob/main/docs/development.md)
+- [コンテナ操作](https://github.com/ZackeyLab/.github/blob/main/docs/operation.md)
+- [Laravel固有手順](https://github.com/ZackeyLab/.github/blob/main/docs/laravel.md)

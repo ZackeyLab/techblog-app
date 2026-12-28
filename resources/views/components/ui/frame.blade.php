@@ -1,6 +1,6 @@
 @props([
     'variant' => 'surface',
-    'type' => 'soft',
+    'type' => 'fill',
     'mobile' => false,
 ])
 
