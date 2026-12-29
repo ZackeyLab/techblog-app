@@ -34,7 +34,7 @@ class Media extends Model
     
     public function url(): string
     {
-        return Storage::disk('public')->url($this->path);
+        return route('media.file', $this);
     }
 
     // ================================================================
