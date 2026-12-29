@@ -11,4 +11,6 @@ services:
       - ./docker/php/uploads.ini:/usr/local/etc/php/conf.d/99-uploads.ini:ro
     env_file:
       - .env
+    environment:
+      TZ: Asia/Tokyo
     restart: ${RESTART_POLICY:-no}
