@@ -10,7 +10,7 @@ class ArticleSeeder extends Seeder
 {
     public function run(): void
     {
-        $user = User::firstOrFail();
+        $user = User::where('is_admin', true)->firstOrFail();
 
         $articles = [
             // 下書き

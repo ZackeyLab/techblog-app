@@ -27,7 +27,7 @@
         </div>
         
         <!-- ログインフォーム -->
-        <div class="w-full bg-white rounded-xl border border-border p-8">
+        <div class="w-full bg-surface rounded-xl border border-border p-8">
             <form method="POST" action="{{ route('login') }}">
                 @csrf
                 <div class="flex flex-col gap-4">

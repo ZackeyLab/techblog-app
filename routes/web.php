@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\TagController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 
 // 公開ルート（誰でもアクセス可能）
 Route::middleware('web')->group(function () {
@@ -19,12 +20,7 @@ Route::middleware('guest')->group(function () {
 
 // 認証済みルート
 Route::middleware('auth')->group(function () {
-    // ユーザー
-    Route::get('/users', [UserController::class, 'index'])->name('users.index');
-    Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
-    Route::post('/users', [UserController::class, 'store'])->name('users.store');
-    Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update');
-    Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy');
+    Route::get('/profile/{profile}/file', [ProfileController::class, 'file'])->name('profile.file');
     // 記事
     Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
     Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');

@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('articles', function (Blueprint $table) {
             $table->ulid('id')->primary();
             // 作成者ID
-            $table->foreignUlid('user_id')->constrained('users')->restrictOnDelete();
+            $table->ulid('user_id')->index();
             $table->foreignUlid('category_id')->nullable()->constrained('categories')->nullOnDelete();
             $table->foreignUlid('media_id')->nullable()->constrained('media')->nullOnDelete();
             // 記事のタイトルと本文
