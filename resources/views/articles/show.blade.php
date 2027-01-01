@@ -13,8 +13,8 @@
 {{-- ======================================== --}}
 <x-slot:top>
 
-    <a href="{{ route('articles.index') }}" 
-        class="flex justify-center items-center gap-2 text-primary-soft mr-auto">
+    <a href="{{ route('articles.index') }}"
+        class="flex justify-center items-center gap-2 text-accent mr-auto">
         <x-lucide-chevron-left class="size-4" />
         <p>一覧に戻る</p>
     </a>
@@ -94,11 +94,11 @@
         </div>
 
     </x-ui.frame>
-    
+
     <!-- 公開操作 -->
     <x-ui.frame mobile>
         <x-ui.title title="公開設定" size="md" icon="calendar-clock" />
-        
+
         <div class="grid grid-cols-1 gap-2 @wide:grid-cols-2">
             <x-ui.content title="公開状態">
                 <x-articles.status :article="$article" />
@@ -115,7 +115,7 @@
         </div>
         {{-- 公開予約・予約変更 --}}
         @can('schedule', $article)
-            <form action="{{ route('articles.schedule', $article) }}" 
+            <form action="{{ route('articles.schedule', $article) }}"
                 method="POST"
                 class="flex flex-col gap-2"
                 onsubmit="return confirm('公開予定日時を設定してもよろしいですか？')"
@@ -138,7 +138,7 @@
         @endcan
         {{-- 即時公開 --}}
         @can('publish', $article)
-            <form action="{{ route('articles.publish', $article) }}" 
+            <form action="{{ route('articles.publish', $article) }}"
                 method="POST"
                 class="flex flex-col"
                 onsubmit="return confirm('今すぐ公開してもよろしいですか？')"
@@ -150,7 +150,7 @@
         @endcan
         {{-- 予約取消 --}}
         @can('cancelSchedule', $article)
-            <form action="{{ route('articles.cancel-schedule', $article) }}" 
+            <form action="{{ route('articles.cancel-schedule', $article) }}"
                 method="POST"
                 class="flex flex-col"
                 onsubmit="return confirm('予約を取り消してもよろしいですか？')"
@@ -162,7 +162,7 @@
         @endcan
         {{-- 非公開化 --}}
         @can('unpublish', $article)
-            <form action="{{ route('articles.unpublish', $article) }}" 
+            <form action="{{ route('articles.unpublish', $article) }}"
                 method="POST"
                 class="flex flex-col"
                 onsubmit="return confirm('非公開にしてもよろしいですか？')"
@@ -188,7 +188,7 @@
                 @method('DELETE')
                 <x-form.button variant="danger">削除する</x-form.button>
             </form>
-            <p class="text-sm text-primary-soft">削除すると元に戻せません。</p>
+            <p class="text-sm text-danger">削除すると元に戻せません。</p>
         </x-ui.frame>
     @endcan
 
@@ -203,7 +203,6 @@
             @if ($editing)
                 <x-form.button
                     form="article-content-form"
-                    variant="primary"
                     type="submit"
                 >
                     保存してプレビュー
@@ -211,7 +210,6 @@
             @else
                 <x-ui.button
                     type="link"
-                    variant="primary"
                     href="{{ route('articles.show', [
                         'article' => $article,
                         'mode' => 'edit',

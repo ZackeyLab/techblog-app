@@ -4,8 +4,8 @@
 {{-- ======================================== --}}
 <x-slot:top>
 
-    <a href="{{ route('categories.index') }}" 
-        class="flex justify-center items-center gap-2 text-primary-soft mr-auto">
+    <a href="{{ route('categories.index') }}"
+        class="flex justify-center items-center gap-2 text-accent mr-auto">
         <x-lucide-chevron-left class="size-4" />
         <p>一覧に戻る</p>
     </a>
@@ -28,7 +28,7 @@
             @csrf
             @method('PUT')
             <x-form.input name="name" label="カテゴリ名" :value="$category->name" />
-            <x-form.button variant="primary">更新する</x-form.button>
+            <x-form.button>更新する</x-form.button>
         </form>
     </x-ui.frame>
 
@@ -44,7 +44,7 @@
             @method('DELETE')
             <x-form.button variant="danger">削除する</x-form.button>
         </form>
-        <p class="text-sm text-primary-soft">削除すると元に戻せません。</p>
+        <p class="text-sm text-danger">削除すると元に戻せません。</p>
     </x-ui.frame>
 
 

@@ -28,7 +28,7 @@
     <!-- 操作 -->
     <x-ui.frame mobile>
         <x-ui.title title="画像の作成" size="md" icon="plus" />
-        <form action="{{ route('media.store') }}" 
+        <form action="{{ route('media.store') }}"
             method="POST"
             enctype="multipart/form-data"
             class="flex flex-col gap-2"
@@ -37,7 +37,7 @@
             @csrf
             <x-form.input name="name" label="画像名" />
             <x-form.image name="image" label="画像" />
-            <x-form.button variant="primary">登録する</x-form.button>
+            <x-form.button>登録する</x-form.button>
         </form>
     </x-ui.frame>
 
@@ -53,7 +53,7 @@
                 :value="request('usage', '')"
                 :instant="true"
             />
-            <x-ui.button type="link" href="{{ route('media.index') }}">
+            <x-ui.button type="link" href="{{ route('media.index') }}" variant="primary">
                 リセット
             </x-ui.button>
         </form>
@@ -74,10 +74,10 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame mobile variant="secondary" type="fill">
-    
-    <x-ui.title title="ページネーション" size="md">
-        全 {{ $media->total() }} 件
+<x-ui.frame mobile variant="accent" type="soft">
+
+    <x-ui.title title="全 {{ $media->total() }} 件" size="md">
+        {{ $media->links() }}
     </x-ui.title>
 
 </x-ui.frame>
@@ -87,7 +87,7 @@
         <x-ui.frame mobile>
             <x-ui.title title="{{ $item->name }}" size="md" >
                 <a href="{{ route('media.show', $item) }}">
-                    <x-lucide-arrow-right class="size-6" />
+                    <x-lucide-chevron-right class="size-6" />
                 </a>
             </x-ui.title>
             <div class="w-full aspect-video overflow-hidden rounded-lg bg-primary-bg">

@@ -5,7 +5,7 @@
         'published' => ['公開中', 'variant-safe-soft'],
         'scheduled' => ['予約中', 'variant-caution-soft'],
         'private' => ['非公開', 'variant-danger-soft'],
-        default => ['下書き', 'variant-secondary-soft'],
+        default => ['下書き', 'variant-primary-soft'],
     };
 @endphp
 

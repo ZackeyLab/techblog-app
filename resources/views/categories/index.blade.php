@@ -28,14 +28,14 @@
     <!-- 操作 -->
     <x-ui.frame mobile>
         <x-ui.title title="カテゴリの作成" size="md" icon="plus" />
-        <form action="{{ route('categories.store') }}" 
+        <form action="{{ route('categories.store') }}"
             method="POST"
             class="flex flex-col gap-2"
             onsubmit="return confirm('登録してもよろしいですか？')"
         >
             @csrf
             <x-form.input name="name" label="カテゴリ名" />
-            <x-form.button variant="primary">登録する</x-form.button>
+            <x-form.button>登録する</x-form.button>
         </form>
     </x-ui.frame>
 
@@ -51,7 +51,7 @@
                 :value="request('usage', '')"
                 :instant="true"
             />
-            <x-ui.button type="link" href="{{ route('categories.index') }}">
+            <x-ui.button type="link" href="{{ route('categories.index') }}" variant="primary">
                 リセット
             </x-ui.button>
         </form>
@@ -72,10 +72,10 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame mobile variant="secondary" type="fill">
-    
-    <x-ui.title title="ページネーション" size="md">
-        全 {{ $categories->total() }} 件
+<x-ui.frame mobile variant="accent" type="soft">
+
+    <x-ui.title title="全 {{ $categories->total() }} 件" size="md">
+        {{ $categories->links() }}
     </x-ui.title>
 
 </x-ui.frame>
@@ -85,7 +85,7 @@
         <x-ui.frame mobile>
             <x-ui.title title="{{ $category->name }}" size="md" >
                 <a href="{{ route('categories.show', $category) }}">
-                    <x-lucide-arrow-right class="size-6" />
+                    <x-lucide-chevron-right class="size-6" />
                 </a>
             </x-ui.title>
             <div class="flex justify-start items-center gap-2">

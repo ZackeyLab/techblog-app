@@ -45,7 +45,7 @@
             >
                 @csrf
                 <x-form.input name="title" label="タイトル" />
-                <x-form.button variant="primary">登録する</x-form.button>
+                <x-form.button>登録する</x-form.button>
             </form>
         </x-ui.frame>
     @endcan
@@ -85,7 +85,7 @@
                     :instant="true"
                 />
             </div>
-            <x-ui.button type="link" href="{{ route('articles.index') }}">
+            <x-ui.button type="link" href="{{ route('articles.index') }}" variant="primary">
                 リセット
             </x-ui.button>
         </form>
@@ -106,12 +106,12 @@
 {{-- Main --}}
 {{-- ======================================== --}}
 
-<x-ui.frame mobile variant="secondary" type="fill">
+<x-ui.frame mobile variant="accent" type="soft">
 
-    <x-ui.title title="ページネーション" size="md">
-        全 {{ $articles->total() }} 件
+    <x-ui.title title="全 {{ $articles->total() }} 件" size="md">
+        {{ $articles->links() }}
     </x-ui.title>
-    
+
 </x-ui.frame>
 
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">
